@@ -29,8 +29,7 @@ public class UserService {
         this.idCounter++;
         List<Account> accountList = new ArrayList<>();
         User user = new User(idCounter, login, accountList);
-        var firstAccount = accountService.createAccount(user);
-        user.getAccountList().add(firstAccount);
+        accountService.createAccount(user);
 
         usersMap.put(user.getId(), user);
 

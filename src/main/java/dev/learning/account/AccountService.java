@@ -1,6 +1,8 @@
 package dev.learning.account;
 
 import dev.learning.user.User;
+import dev.learning.user.UserService;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -21,6 +23,7 @@ public class AccountService {
         this.idCounter++;
         Account account = new Account(this.idCounter, user.getId(), accountProperties.getDefaultAccountAmount());
         accountMap.put(account.getId(), account);
+        user.getAccountList().add(account);
         return account;
     }
 
@@ -104,11 +107,14 @@ public class AccountService {
 
         Account accountToClose = accountMap.get(accountId);
 
-        Account accountToDeposit = getUserAccounts(accountToClose.getUserId()).stream().filter(it -> !Objects.equals(it.getId(), accountId)).findFirst().orElseThrow();
+        if (getUserAccounts(accountToClose.getUserId()).size() == 1) {
+            throw new IllegalArgumentException("Cannot close the only one account");
+        }
+
+        Account accountToDeposit = getUserAccounts(accountToClose.getUserId())
+                .stream().filter(it -> !Objects.equals(it.getId(), accountId)).findFirst().orElseThrow();
         accountToDeposit.setMoneyAmount(accountToDeposit.getMoneyAmount() + accountToClose.getMoneyAmount());
 
         accountMap.remove(accountId);
-        getUserAccounts(accountToClose.getUserId()).remove(accountToClose);
-
     }
 }

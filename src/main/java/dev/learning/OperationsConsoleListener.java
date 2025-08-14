@@ -40,14 +40,24 @@ public class OperationsConsoleListener {
             for (OperationType operationType: operationsMap.keySet()) {
                 System.out.println(operationType);
             }
-
-            executeOperation(listenNextCommand());
+            try {
+                executeOperation(listenNextCommand());
+            } catch (Exception ex) {
+                System.out.println("\u001B[31m" + ex.getMessage() + "\u001B[0m");
+                System.out.println();
+            }
         }
-
     }
 
     public OperationType listenNextCommand() {
-        return OperationType.valueOf(scanner.nextLine());
+        String command = "";
+        try {
+            command = scanner.nextLine();
+            return OperationType.valueOf(command);
+        } catch (IllegalArgumentException ex) {
+            throw new IllegalArgumentException("Command \"" + command + "\" not defined");
+        }
+
     }
 
     public void executeOperation(OperationType command) {

@@ -24,6 +24,7 @@ public class CreateUserProcessor implements OperationsProcessor{
         String login = scanner.nextLine();
         User newUser = userService.createUser(login);
         System.out.println("User created: " + newUser);
+        System.out.println();
     }
 
     @Override
